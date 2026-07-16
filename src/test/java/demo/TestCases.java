@@ -6,10 +6,12 @@ import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
+import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -51,8 +53,69 @@ public class TestCases {
         driver = new ChromeDriver(options);
 
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+      
     }
+@Test
+public void testCase01() throws InterruptedException{
+    boolean status;
+     System.out.println("Start of  test case1");
+       Wrappers wrapper= new Wrappers(driver);
+      status= wrapper.searchResults("Washing Machine");
+      Assert.assertTrue(
+                  status,
+                  "Unable to search for Washing Machine"
+              );
+      status= wrapper.SortProducts();
+       status=wrapper.printcount();
+      Assert.assertTrue(
+                  status,
+                  "Unable to print count for Washing Machine"
+              ); 
+     System.out.println("End of  test case1");
 
+       
+}
+@Test
+public void testCase02() throws InterruptedException{
+ boolean status;
+     System.out.println("Start of  test case2");
+       Wrappers wrapper= new Wrappers(driver);
+      status= wrapper.searchResults("iPhone");
+      Assert.assertTrue(
+                  status,
+                  "Unable to search for iPhone"
+              );
+              status=wrapper.clickdiscount();
+status= wrapper.printTitleDiscount();
+Assert.assertTrue(
+                  status,
+                  "Unable to print Title and discount greater than 17"
+              ); 
+              System.out.println("End of  test case2");
+
+}
+
+@Test
+public void testCase03() throws InterruptedException{
+boolean status;
+     System.out.println("Start of  test case3");
+       Wrappers wrapper= new Wrappers(driver);
+      status= wrapper.searchResults("Coffee Mug");
+      Assert.assertTrue(
+                  status,
+                  "Unable to search for Coffee Mug"
+              );
+     status= wrapper.click4stars();
+    status=wrapper.printTitleImg();
+    Assert.assertTrue(
+                  status,
+                  "Unable to print title and img"
+              );
+     System.out.println("End of  test case3");
+
+
+}
     @AfterTest
     public void endTest()
     {

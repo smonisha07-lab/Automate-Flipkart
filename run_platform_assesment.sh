@@ -1,1 +1,1 @@
-python3 assesment/assess.py build/reports/checkstyle/test.xml build/chromedriver.log build/reports/tests/test/testng-results.xml assesment/INSTRUCTIONS.json
+.\run_platform_assesment.sh.\run_platform_assesment.shpython3 assesment/assess.py build/reports/checkstyle/test.xml build/chromedriver.log build/reports/tests/test/testng-results.xml assesment/INSTRUCTIONS.json
